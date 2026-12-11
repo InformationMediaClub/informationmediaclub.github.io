@@ -255,7 +255,6 @@
     </header>
 
 <div class="album-container">
-
     <div class="album-layout">
 
         <!-- 左側メニュー -->
@@ -263,51 +262,23 @@
 
             <section class="recent-entry">
                 <h2 class="album-heading">RECENT ENTRY</h2>
-                <ul>
-                    <li><a href="#entry1">2026.12.10 活動報告</a></li>
-                    <li><a href="#entry2">2026.12.05 活動の様子</a></li>
-                </ul>
+                <ul id="recent-list"></ul>
             </section>
 
             <section class="archive">
                 <h2 class="album-heading">ARCHIVE</h2>
-                <ul>
-                    <li><a href="#december">2026年12月</a></li>
-                </ul>
+                <ul id="archive-list"></ul>
             </section>
 
         </aside>
 
         <!-- 右側記事 -->
         <main class="album-main">
+            <h2 class="album-heading" id="month-heading">
+                ALBUM
+            </h2>
 
-            <h2 class="album-heading" id="december">2026年12月</h2>
-
-            <article class="album-article" id="entry1">
-                <span class="album-date">2026.12.10</span>
-                <h3>活動報告</h3>
-
-                <div class="album-images">
-                    <img src="images/photo1.jpg" alt="活動写真1">
-                    <img src="images/photo2.jpg" alt="活動写真2">
-                    <img src="images/photo3.jpg" alt="活動写真3">
-                </div>
-
-                <p>ここに活動内容を記載します。</p>
-            </article>
-
-            <article class="album-article" id="entry2">
-                <span class="album-date">2026.12.05</span>
-                <h3>活動の様子</h3>
-
-                <div class="album-images">
-                    <img src="images/photo4.jpg" alt="活動写真4">
-                    <img src="images/photo5.jpg" alt="活動写真5">
-                </div>
-
-                <p>ここに活動内容を記載します。</p>
-            </article>
-
+            <div id="album-articles"></div>
         </main>
 
     </div>
@@ -317,5 +288,203 @@
 <h3 style="text-align: center;"><a href="https://shimane-school.net/unnan/kisuki-chu/">木次中学校ホームページへ</a></h3>
 <p>copyright</p>
 <img src="InformationMediaClub-logo.svg" alt="情報メディア部ロゴ" class="logo2">
+
+        
+<script>
+// ===================================
+// アルバム記事データ
+// ===================================
+
+const albumData = [
+    {
+        date: "2026-11-10",
+        title: "ロボコン県大会",
+        description: `11月8日（日）に、玉湯学園でロボットコンテスト県大会が行われ、本校の情報メディア部の生徒が出場しました。
+以下の生徒が入賞し、12月6日（日）に鳥取県で行われる中四国大会に出場します。引き続き応援をよろしくお願いします。
+＜基礎部門＞ 2位「リトマス2」宇都宮　3位「桜観」鐘撞　4位「未来」土屋`,
+        images: [
+            "images/2026robokon1.jpg",
+            "images/2026robokon2.jpg",
+            "images/2026robokon3.jpg",
+            "images/2026robokon4.jpg"
+        ]
+    },
+
+    // ▼ 新しい記事はこの下に追加
+    // {
+    //     date: "2026-12-10",
+    //     title: "活動報告",
+    //     description: "活動内容です。",
+    //     images: [
+    //         "images/photo1.jpg",
+    //         "images/photo2.jpg"
+    //     ]
+    // },
+
+];
+
+// ===================================
+// アルバム表示処理
+// ===================================
+
+const recentList = document.getElementById("recent-list");
+const archiveList = document.getElementById("archive-list");
+const articlesArea = document.getElementById("album-articles");
+const monthHeading = document.getElementById("month-heading");
+
+let selectedMonth = null;
+
+// 日付順に並び替え
+albumData.sort((a, b) => b.date.localeCompare(a.date));
+
+// 年月を取得
+function getMonth(date) {
+    return date.substring(0, 7);
+}
+
+// 年月の表示形式
+function formatMonth(month) {
+    const [year, m] = month.split("-");
+    return `${year}年${Number(m)}月`;
+}
+
+// 日付の表示形式
+function formatDate(date) {
+    return date.replaceAll("-", ".");
+}
+
+// ===================================
+// RECENT ENTRY
+// ===================================
+
+function createRecentList() {
+    recentList.innerHTML = "";
+
+    albumData.slice(0, 5).forEach((article, index) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+
+        a.href = "#";
+        a.textContent =
+            `${formatDate(article.date)} ${article.title}`;
+
+        a.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            selectedMonth = getMonth(article.date);
+            renderArchive();
+            renderArticles();
+
+            // 該当記事までスクロール
+            setTimeout(() => {
+                document.getElementById(`article-${index}`)
+                    ?.scrollIntoView({ behavior: "smooth" });
+            }, 50);
+        });
+
+        li.appendChild(a);
+        recentList.appendChild(li);
+    });
+}
+
+// ===================================
+// ARCHIVE
+// ===================================
+
+function createArchiveList() {
+    archiveList.innerHTML = "";
+
+    const months = [...new Set(
+        albumData.map(article => getMonth(article.date))
+    )];
+
+    months.forEach(month => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+
+        a.href = "#";
+        a.textContent = formatMonth(month);
+
+        a.addEventListener("click", (e) => {
+            e.preventDefault();
+            selectedMonth = month;
+            renderArchive();
+            renderArticles();
+        });
+
+        li.appendChild(a);
+        archiveList.appendChild(li);
+    });
+}
+
+// ===================================
+// 記事表示
+// ===================================
+
+function renderArticles() {
+    articlesArea.innerHTML = "";
+
+    if (!selectedMonth) {
+        monthHeading.textContent = "最新の記事";
+    } else {
+        monthHeading.textContent = formatMonth(selectedMonth);
+    }
+
+    const filtered = albumData.filter(article =>
+        !selectedMonth || getMonth(article.date) === selectedMonth
+    );
+
+    if (filtered.length === 0) {
+        articlesArea.textContent = "記事はありません。";
+        return;
+    }
+
+    filtered.forEach((article, index) => {
+        const articleElement = document.createElement("article");
+        articleElement.className = "album-article";
+        articleElement.id = `article-${index}`;
+
+        const date = document.createElement("span");
+        date.className = "album-date";
+        date.textContent = formatDate(article.date);
+
+        const title = document.createElement("h3");
+        title.textContent = article.title;
+
+        const description = document.createElement("p");
+        description.textContent = article.description;
+
+        const images = document.createElement("div");
+        images.className = "album-images";
+
+        article.images.forEach(src => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = article.title;
+            images.appendChild(img);
+        });
+
+        articleElement.append(date, title, images, description);
+        articlesArea.appendChild(articleElement);
+    });
+}
+
+// 初期表示
+function renderArchive() {
+    // 現在選択中の月を強調
+    archiveList.querySelectorAll("a").forEach(a => {
+        a.style.fontWeight =
+            a.textContent === formatMonth(selectedMonth)
+                ? "bold" : "normal";
+    });
+}
+
+createRecentList();
+createArchiveList();
+renderArticles();
+renderArchive();
+
+</script>
+
     </body>
 </html>
