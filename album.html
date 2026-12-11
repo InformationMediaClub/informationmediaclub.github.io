@@ -209,6 +209,38 @@
     }
 }
 
+           .album-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+/* 左側メニュー */
+.album-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+}
+
+/* 右側記事 */
+.album-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* スマホでは縦並び */
+@media (max-width: 600px) {
+    .album-layout {
+        flex-direction: column;
+    }
+
+    .album-sidebar {
+        width: 100%;
+    }
+
+    .album-main {
+        width: 100%;
+    }
+}
 </style>
     </head>
     <body style="background-image: url('html7.jpeg'); background-size: cover; background-position: center; background-repeat: no-repeat; ">
@@ -224,61 +256,61 @@
 
 <div class="album-container">
 
-    <section class="recent-entry">
-        <h2 class="album-heading">RECENT ENTRY</h2>
+    <div class="album-layout">
 
-        <ul>
-            <li>
-                <a href="#entry1">
-                    2026.12.10　活動報告
-                </a>
-            </li>
-            <li>
-                <a href="#entry2">
-                    2026.12.05　活動の様子
-                </a>
-            </li>
-        </ul>
-    </section>
+        <!-- 左側メニュー -->
+        <aside class="album-sidebar">
 
-    <section class="archive">
-        <h2 class="album-heading">ARCHIVE</h2>
-        <a href="#december">2026年12月</a>
-    </section>
+            <section class="recent-entry">
+                <h2 class="album-heading">RECENT ENTRY</h2>
+                <ul>
+                    <li><a href="#entry1">2026.12.10 活動報告</a></li>
+                    <li><a href="#entry2">2026.12.05 活動の様子</a></li>
+                </ul>
+            </section>
 
-    <section id="december">
-        <h2 class="album-heading">2026年12月</h2>
+            <section class="archive">
+                <h2 class="album-heading">ARCHIVE</h2>
+                <ul>
+                    <li><a href="#december">2026年12月</a></li>
+                </ul>
+            </section>
 
-        <article class="album-article" id="entry1">
-            <span class="album-date">2026.12.10</span>
-            <h3>活動報告</h3>
+        </aside>
 
-            <div class="album-images">
-                <img src="images/photo1.jpg" alt="活動写真1">
-                <img src="images/photo2.jpg" alt="活動写真2">
-                <img src="images/photo3.jpg" alt="活動写真3">
-            </div>
+        <!-- 右側記事 -->
+        <main class="album-main">
 
-            <p>
-                ここに活動内容や写真の説明を記載します。
-            </p>
-        </article>
+            <h2 class="album-heading" id="december">2026年12月</h2>
 
-        <article class="album-article" id="entry2">
-            <span class="album-date">2026.12.05</span>
-            <h3>活動の様子</h3>
+            <article class="album-article" id="entry1">
+                <span class="album-date">2026.12.10</span>
+                <h3>活動報告</h3>
 
-            <div class="album-images">
-                <img src="images/photo4.jpg" alt="活動写真4">
-                <img src="images/photo5.jpg" alt="活動写真5">
-            </div>
+                <div class="album-images">
+                    <img src="images/photo1.jpg" alt="活動写真1">
+                    <img src="images/photo2.jpg" alt="活動写真2">
+                    <img src="images/photo3.jpg" alt="活動写真3">
+                </div>
 
-            <p>
-                ここに活動内容を記載します。
-            </p>
-        </article>
-    </section>
+                <p>ここに活動内容を記載します。</p>
+            </article>
 
+            <article class="album-article" id="entry2">
+                <span class="album-date">2026.12.05</span>
+                <h3>活動の様子</h3>
+
+                <div class="album-images">
+                    <img src="images/photo4.jpg" alt="活動写真4">
+                    <img src="images/photo5.jpg" alt="活動写真5">
+                </div>
+
+                <p>ここに活動内容を記載します。</p>
+            </article>
+
+        </main>
+
+    </div>
 </div>
 
 <hr size="2" color="#000000">
