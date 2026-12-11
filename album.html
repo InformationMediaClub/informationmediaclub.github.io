@@ -241,6 +241,110 @@
         width: 100%;
     }
 }
+
+           /* フッター */
+.site-footer {
+    background-color: #252943;
+    color: white;
+    margin-top: 50px;
+}
+
+/* フッター内部 */
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 25px;
+}
+
+/* ロゴ・サイト名 */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.footer-brand img {
+    width: 65px;
+    height: auto;
+}
+
+.footer-brand h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    color: #cbd1e5;
+    margin: 5px 0 0;
+}
+
+/* フッターナビ */
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px 0;
+    border-top: 1px solid #555a70;
+}
+
+.footer-links a,
+.footer-school a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover,
+.footer-school a:hover {
+    text-decoration: underline;
+}
+
+/* 学校サイトリンク */
+.footer-school {
+    padding-bottom: 20px;
+}
+
+/* コピーライト */
+.footer-bottom {
+    background-color: #1c1f35;
+    text-align: center;
+    padding: 12px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 12px;
+    color: #cbd1e5;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+    .footer-brand h2 {
+        font-size: 14px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+           html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-footer {
+    margin-top: auto;
+}
 </style>
     </head>
     <body style="background-image: url('html7.jpeg'); background-size: cover; background-position: center; background-repeat: no-repeat; ">
@@ -284,10 +388,39 @@
     </div>
 </div>
 
-<hr size="2" color="#000000">
-<h3 style="text-align: center;"><a href="https://shimane-school.net/unnan/kisuki-chu/">木次中学校ホームページへ</a></h3>
-<p>copyright</p>
-<img src="InformationMediaClub-logo.svg" alt="情報メディア部ロゴ" class="logo2">
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <img src="InformationMediaClub-logo.svg"
+                 alt="情報メディア部ロゴ">
+
+            <div>
+                <h2>INFORMATION MEDIA CLUB</h2>
+                <p>情報メディア部</p>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">HOME</a>
+            <a href="info.html">情報メディア部について</a>
+            <a href="album.html">アルバム</a>
+        </div>
+
+        <div class="footer-school">
+            <a href="https://shimane-school.net/unnan/kisuki-chu/">
+                木次中学校ホームページ
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Information Media Club. All Rights Reserved.</p>
+    </div>
+
+</footer>
 
         
 <script>
