@@ -113,6 +113,102 @@
 }
 
   
+/* アルバム全体 */
+.album-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #ccc;
+}
+
+/* 見出し */
+.album-heading {
+    color: #267FA8;
+    border-bottom: 2px solid #267FA8;
+    padding-bottom: 8px;
+}
+
+/* 最近の記事 */
+.recent-entry {
+    margin-bottom: 30px;
+}
+
+.recent-entry ul {
+    list-style: none;
+    padding: 0;
+}
+
+.recent-entry li {
+    padding: 10px;
+    border-bottom: 1px dotted #aaa;
+}
+
+.recent-entry a {
+    color: #267FA8;
+    text-decoration: none;
+}
+
+.recent-entry a:hover {
+    text-decoration: underline;
+}
+
+/* 年月別アーカイブ */
+.archive {
+    margin-bottom: 35px;
+}
+
+.archive a {
+    display: inline-block;
+    margin: 5px 10px;
+    color: #267FA8;
+}
+
+/* 記事 */
+.album-article {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.album-date {
+    color: #777;
+    font-size: 13px;
+}
+
+.album-article h3 {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+/* 写真一覧 */
+.album-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.album-images img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid #ccc;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+    .album-images {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .album-container {
+        padding: 12px;
+        margin: 15px 8px;
+    }
+}
+
 </style>
     </head>
     <body style="background-image: url('html7.jpeg'); background-size: cover; background-position: center; background-repeat: no-repeat; ">
@@ -125,9 +221,66 @@
         <h1 style="text-align: center;">アルバム</h1>
         <img src="InformationMediaClub-logo.svg" alt="情報メディア部ロゴ" class="logo">
     </header>
-<div class="marquee-box">
-  <span class="marquee-text">作成中です！まっててね</span>
+
+<div class="album-container">
+
+    <section class="recent-entry">
+        <h2 class="album-heading">RECENT ENTRY</h2>
+
+        <ul>
+            <li>
+                <a href="#entry1">
+                    2026.12.10　活動報告
+                </a>
+            </li>
+            <li>
+                <a href="#entry2">
+                    2026.12.05　活動の様子
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="archive">
+        <h2 class="album-heading">ARCHIVE</h2>
+        <a href="#december">2026年12月</a>
+    </section>
+
+    <section id="december">
+        <h2 class="album-heading">2026年12月</h2>
+
+        <article class="album-article" id="entry1">
+            <span class="album-date">2026.12.10</span>
+            <h3>活動報告</h3>
+
+            <div class="album-images">
+                <img src="images/photo1.jpg" alt="活動写真1">
+                <img src="images/photo2.jpg" alt="活動写真2">
+                <img src="images/photo3.jpg" alt="活動写真3">
+            </div>
+
+            <p>
+                ここに活動内容や写真の説明を記載します。
+            </p>
+        </article>
+
+        <article class="album-article" id="entry2">
+            <span class="album-date">2026.12.05</span>
+            <h3>活動の様子</h3>
+
+            <div class="album-images">
+                <img src="images/photo4.jpg" alt="活動写真4">
+                <img src="images/photo5.jpg" alt="活動写真5">
+            </div>
+
+            <p>
+                ここに活動内容を記載します。
+            </p>
+        </article>
+    </section>
+
 </div>
+
 <hr size="2" color="#000000">
 <h3 style="text-align: center;"><a href="https://shimane-school.net/unnan/kisuki-chu/">木次中学校ホームページへ</a></h3>
 <p>copyright</p>
