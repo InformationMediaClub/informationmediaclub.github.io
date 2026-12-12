@@ -199,9 +199,13 @@ body {
 }
 
 hr {
-    border: none;
-    border-top: 1px solid #cccccc;
-    margin: 20px 0;
+display: block;
+width: 95%;
+height: 2px;
+border: none;
+background-color: #3d3c89;
+margin: 0px auto;
+opacity: 1;
 }
 
 /* ========================================
