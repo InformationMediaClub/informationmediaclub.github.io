@@ -531,3 +531,136 @@ hr {
         gap: 15px;
     }
 }
+
+
+/* ===================================
+   お問い合わせページ
+=================================== */
+
+.contact-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.contact-container h2 {
+    color: #5a599b;
+    border-bottom: 2px solid #5a599b;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.contact-description {
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-field label {
+    font-weight: bold;
+    color: #444444;
+}
+
+.required {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    color: white;
+    background: #d9534f;
+    border-radius: 4px;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    background: #ffffff;
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+    outline: none;
+    border-color: #5a599b;
+    box-shadow: 0 0 0 2px rgba(90, 89, 155, 0.15);
+}
+
+.contact-field textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.contact-submit {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    margin: 10px auto 0;
+    padding: 13px 20px;
+    color: #ffffff;
+    background: #5a599b;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.contact-submit:hover {
+    background: #45447f;
+}
+
+.contact-note {
+    margin-top: 25px;
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact-back {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.contact-back a {
+    color: #5a599b;
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+    .contact-container {
+        width: 94%;
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .contact-submit {
+        width: 100%;
+    }
+}
+
