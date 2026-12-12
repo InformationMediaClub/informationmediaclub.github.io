@@ -1,1 +1,1 @@
-# webpage
+# InformationMediaClub Official Site Open!
