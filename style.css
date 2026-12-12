@@ -126,8 +126,8 @@ body {
 .text-box {
     flex: 1;
     padding: 20px;
-    background-color: #e8f7ff;
-    border: 2px solid #0099bb;
+    background-color: #e8e8ff;
+    border: 2px solid #5a599b;
     border-radius: 10px;
     text-align: center;
     max-width: 250px;
@@ -152,7 +152,7 @@ body {
 .info-title {
     width: 30%;
     font-weight: bold;
-    color: #267FA8;
+    color: #5a599b;
     text-align: center;
 }
 
